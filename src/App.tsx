@@ -52,7 +52,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { auth, db, signInWithGoogle, logout } from './lib/firebase';
+import { auth, db, loginAnonymously, logout } from './lib/firebase';
 import { cn } from './lib/utils';
 import { AgendaEvent, Category } from './types';
 
@@ -264,11 +264,10 @@ export default function App() {
           </div>
           
           <button
-            onClick={signInWithGoogle}
-            className="w-full flex items-center justify-center gap-4 bg-[#121212] text-[#F7F4F0] py-6 px-4 rounded-sm font-bold tracking-[0.2em] uppercase hover:bg-black transition-all shadow-2xl active:scale-95"
+            onClick={loginAnonymously}
+            className="w-full flex items-center justify-center gap-4 bg-[#121212] text-[#F7F4F0] py-8 px-4 rounded-sm font-black tracking-[0.3em] uppercase hover:bg-black transition-all shadow-2xl active:scale-95"
           >
-            <img src="https://www.google.com/favicon.ico" alt="Google" className="w-5 h-5 grayscale invert brightness-0" referrerPolicy="no-referrer" />
-            Acessar com Google
+            Começar Agora
           </button>
         </motion.div>
       </div>
